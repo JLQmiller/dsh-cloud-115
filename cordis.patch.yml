@@ -1,0 +1,17 @@
+- insert:
+    - id: 115-cloud-warehouse
+      name: "@deepseek-ai/dsh-mcp-client"
+      config:
+        serverName: "cloud115"
+        transport: "stdio"
+        command: "/usr/bin/env"
+        args:
+          - "dsh-cloud-115"
+          - "serve"
+        toolCallTimeoutMs: 120000
+        failOnStartupError: false
+        reconnect:
+          enabled: true
+          initialDelayMs: 500
+          maxDelayMs: 30000
+          maxAttempts: 10

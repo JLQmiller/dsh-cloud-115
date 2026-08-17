@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.dsh-cloud-115/
+.env
+*.log
+*.tgz
