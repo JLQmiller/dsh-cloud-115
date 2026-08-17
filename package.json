@@ -1,0 +1,48 @@
+{
+  "name": "dsh-cloud-115",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Safety-gated 115 cloud drive MCP proxy for DeepSeek Harness",
+  "bin": {
+    "dsh-cloud-115": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "skills",
+    "cordis.patch.yml",
+    "README.md"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "scripts": {
+    "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\"",
+    "build": "npm run clean && tsc -p tsconfig.json",
+    "postbuild": "node -e \"require('node:fs').chmodSync('dist/cli.js',0o755)\"",
+    "check": "tsc -p tsconfig.json --noEmit",
+    "test": "node --import tsx --test test/**/*.test.ts",
+    "start": "node dist/cli.js serve",
+    "dev": "tsx src/cli.ts serve",
+    "approve": "node dist/cli.js approve",
+    "audit:verify": "node dist/cli.js audit-verify",
+    "prepack": "npm run build"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.30.0",
+    "zod": "4.1.12"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-mcp-client": "0.1.0-rc.6"
+  },
+  "devDependencies": {
+    "@types/node": "22.15.3",
+    "tsx": "4.20.6",
+    "typescript": "5.8.3"
+  }
+}
